@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { createTable } from './Meshes/table.js';
 import { createChessBoard } from './Meshes/chessBoard.js';
+import { createPawn } from './Meshes/pieces.js';
+import { movePiece } from './ChessLogic/move.js';
+import { setupPieces } from './ChessLogic/setupPieces.js';
 
 main();
 
@@ -25,33 +28,14 @@ async function main() {
         nearPlane,
         farPlane
     );
-    camera.position.set(-13, 14, 20);
+    camera.position.set(-4, 4, 4);
     //camera.lookAt(scene.position);
     var trackballControls = new TrackballControls(camera,gl.domElement);
 
     // create the scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0.05, 0.05, 0.05);
+    scene.background = new THREE.Color(0.5, 0.5, 0.5);
 
-    // GEOMETRY
-    // create the cube
-    const cubeSize = 4;
-    const cubeGeometry = new THREE.BoxGeometry(
-        cubeSize,
-        cubeSize,
-        cubeSize
-    );  
-
-    // Create the Sphere
-    const sphereRadius = 3;
-    const sphereWidthSegments = 32;
-    const sphereHeightSegments = 16;
-    const sphereGeometry = new THREE.SphereGeometry(
-        sphereRadius,
-        sphereWidthSegments,
-        sphereHeightSegments
-    );
-    
 
     // Objects
     const textureLoader = new THREE.TextureLoader();
@@ -62,20 +46,58 @@ async function main() {
     const grid = await createChessBoard(textureLoader);
     scene.add(grid);
 
+
+    const pieces = setupPieces(textureLoader);
+
+    for (const piece of pieces) {
+       scene.add(piece.mesh);
+    }
+
+    
+ 
+
     //LIGHTS
     const color = 0xffffff;
-    const intensity = 0.6;
+    const intensity = 0.9;
     const light = new THREE.DirectionalLight(color, intensity);
     light.target = table;
-    light.position.set(20, 30, -10);
+    light.position.set(-4, 4, -4);
     light.castShadow = true;
     scene.add(light);
     scene.add(light.target);
+
+
 
     const ambientColor = 0xffffff;
     const ambientIntensity = 0.8;
     const ambientLight = new THREE.AmbientLight(ambientColor, ambientIntensity);
     scene.add(ambientLight);
+
+    //INTERACTION
+
+    const raycaster = new THREE.Raycaster();
+    let selectedPiece = null;
+    gl.domElement.addEventListener('mousedown', onMouseDown);
+
+    function onMouseDown(event){
+        const coords = new THREE.Vector2(
+            (event.clientX / gl.domElement.clientWidth) * 2 - 1,
+            -((event.clientY / gl.domElement.clientHeight) * 2 - 1),
+        );
+
+        raycaster.setFromCamera(coords, camera)
+
+
+        const pieceMeshes = pieces.map(piece => piece.mesh);
+
+        const intersections = raycaster.intersectObjects(pieceMeshes, true);
+    
+        if (intersections.length > 0) {
+            console.log(intersections)
+            
+
+        }
+    }
 
     // DRAW
     function draw(time){
@@ -86,6 +108,7 @@ async function main() {
         if (resizeGLToDisplaySize(gl)) {
             const canvas = gl.domElement;
             camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            
             camera.updateProjectionMatrix();
         }
 

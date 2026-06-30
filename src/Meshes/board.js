@@ -16,13 +16,13 @@ export function createBoard(textureLoader) {
         metalness: 0
     });
 
-    const size = 19;
+    const size = 18.5;
     const board = new THREE.Mesh(
-        new THREE.BoxGeometry(size, 1, size),
+        new THREE.BoxGeometry(size, 0.5, size),
         woodMaterial
     );
 
-    board.position.y = 1;
+    board.position.y = 0.7;
     board.castShadow = true;
     board.receiveShadow = true;
     

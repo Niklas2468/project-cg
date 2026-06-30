@@ -11,7 +11,6 @@ export function createTable(textureLoader) {
 
     const woodMaterial = new THREE.MeshStandardMaterial({
         map: woodTexture,
-        normal: woodTextureNormal
     });
 
     const table = new THREE.Mesh(
