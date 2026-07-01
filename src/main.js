@@ -3,7 +3,7 @@ import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { createTable } from './Meshes/table.js';
 import { createChessBoard } from './Meshes/chessBoard.js';
 import { createPawn } from './Meshes/pieces.js';
-import { movePiece } from './ChessLogic/move.js';
+import { movePiece } from './ChessLogic/helperFunctions.js';
 import { setupPieces } from './ChessLogic/setupPieces.js';
 
 main();
@@ -43,8 +43,8 @@ async function main() {
     const table = createTable(textureLoader);
     scene.add(table);
     
-    const grid = await createChessBoard(textureLoader);
-    scene.add(grid);
+    const {chessBoard, squares} = await createChessBoard(textureLoader);
+    scene.add(chessBoard);
 
 
     const pieces = setupPieces(textureLoader);
@@ -74,7 +74,6 @@ async function main() {
     scene.add(ambientLight);
 
     //INTERACTION
-
     const raycaster = new THREE.Raycaster();
     let selectedPiece = null;
     gl.domElement.addEventListener('mousedown', onMouseDown);
@@ -90,12 +89,23 @@ async function main() {
 
         const pieceMeshes = pieces.map(piece => piece.mesh);
 
-        const intersections = raycaster.intersectObjects(pieceMeshes, true);
-    
-        if (intersections.length > 0) {
-            console.log(intersections)
-            
+        const pieceIntersections = raycaster.intersectObjects(pieceMeshes, true);
+        if (pieceIntersections.length > 0) {
+            let mesh = pieceIntersections[0].object;
+            mesh = mesh.parent;
+            selectedPiece = mesh.userData.pieceData;
+            console.log(selectedPiece);
+            return
+        }
+        const squareIntersections = raycaster.intersectObjects(squares);
 
+        if (squareIntersections.length > 0 && selectedPiece) {
+
+            const square = squareIntersections[0].object;
+
+            movePiece(selectedPiece, square.userData.x, square.userData.y);
+
+            selectedPiece = null;
         }
     }
 

@@ -187,7 +187,7 @@ export function createKing(material){
     return piece
 }
 
-export function createKnight(material){
+export function createKnight(material, rotation){
     const points = [ 
         //Base
         ...base.map(p =>new THREE.Vector2(p.x * 1.05, p.y * 1)),
@@ -198,55 +198,44 @@ export function createKnight(material){
         new THREE.Vector2(0.33, 0.52),
         new THREE.Vector2(0.0, 0.52),
     ]; 
-
+    //using extrude geomotry on a shape to make the body of the horse
     const shape = new THREE.Shape();
 
-    shape.moveTo(0.0, 0.0);
+    shape.moveTo(0.0,0.0,);
+    shape.lineTo(0.6, 0.0);
+    shape.lineTo(0.7, 0.4);
+    shape.lineTo(0.40, 0.8);
+    shape.lineTo(0.52, 1.0);
 
-    // Front of neck
-    shape.lineTo(0.18, 0.0);
-    shape.lineTo(0.22, 0.3);
-    shape.lineTo(0.30, 0.8);
+    shape.lineTo(0.62, 1.1);
+    shape.lineTo(0.70, 0.9);
+    shape.lineTo(0.8, 1.0);
 
-    // Head
-    shape.lineTo(0.45, 1.2);
-    shape.lineTo(0.52, 1.5);
-    shape.lineTo(0.45, 1.8);
-
-    // Nose
-    shape.lineTo(0.30, 1.95);
-    shape.lineTo(0.15, 1.85);
-
-    // Ear
-    shape.lineTo(0.22, 2.10);
-    shape.lineTo(0.10, 2.00);
-
-    // Back of head
-    shape.lineTo(-0.05, 1.70);
-
-    // Mane
+    shape.lineTo(0.9, 1.25);
+    shape.lineTo(0.55, 1.35);
+    shape.lineTo(0.22, 1.45);
+    shape.lineTo(0.10, 1.40);
+    
+    shape.lineTo(-0.05, 1.50);
     shape.lineTo(-0.15, 1.35);
-    shape.lineTo(-0.10, 0.90);
-    shape.lineTo(-0.05, 0.50);
-
-    // Back to start
-    shape.lineTo(0.0, 0.0);
-
+    shape.lineTo(-0.15, 0.90);
+    shape.lineTo(-0.15, 0.50);
+    shape.lineTo(0.0, 0);
 
     const geometry = new THREE.ExtrudeGeometry(shape, {
-        depth: 0.35,
+        depth: 0.38,
         bevelEnabled: true,
         bevelSegments: 2,
         steps: 1,
         bevelSize: 0.02,
         bevelThickness: 0.02
     });
-
     geometry.center();
 
-
+    //combine base of piece with body of the piece
     const horse = new THREE.Mesh(geometry, material);
-    horse.position.set(0, 1.6, 0);
+    horse.position.set(0, 1.28, 0);
+    horse.rotateY(rotation/4*Math.PI)
 
     const basee = new THREE.Mesh(new THREE.LatheGeometry(points, 64), material);
 

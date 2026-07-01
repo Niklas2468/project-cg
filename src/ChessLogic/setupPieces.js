@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {createPawn, createRook, createBishop, createQueen, createKing, createKnight} from '../Meshes/pieces.js';
+import {realToBoardCoordinates} from './helperFunctions.js';
 
 export function setupPieces(textureLoader, scene) {
     
@@ -28,8 +29,9 @@ export function setupPieces(textureLoader, scene) {
     });
 
     function createPiece(mesh, type, color, x, y){
-        x = 2*x-9
-        y = -2*y+9
+        const coords = realToBoardCoordinates(x,y)
+        x = coords[0]
+        y = coords[1]  
         mesh.position.set(x,1,y);
 
         const pieceData = {
@@ -68,10 +70,10 @@ export function setupPieces(textureLoader, scene) {
     createPiece(createKing(materialWhite), "king", "white", 5, 1)
     createPiece(createKing(materialBlack), "king", "black", 5, 8)
 
-    createPiece(createKnight(materialWhite), "knight", "white", 2, 1)
-    createPiece(createKnight(materialWhite), "knight", "white", 7, 1)
-    createPiece(createKnight(materialBlack), "knight", "black", 2, 8)
-    createPiece(createKnight(materialBlack), "knight", "black", 4, 4)
+    createPiece(createKnight(materialWhite,90), "knight", "white", 2, 1)
+    createPiece(createKnight(materialWhite,90), "knight", "white", 7, 1)
+    createPiece(createKnight(materialBlack,-90), "knight", "black", 2, 8)
+    createPiece(createKnight(materialBlack,-90), "knight", "black", 7, 8)
 
 
     return pieces

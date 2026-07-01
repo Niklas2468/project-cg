@@ -5,7 +5,7 @@ import { createBoard } from './board.js';
 
 export async function createChessBoard(textureLoader) { 
 
-    
+    let squares = []
     const chessBoard = createBoard(textureLoader);
 
     //GRID
@@ -34,6 +34,10 @@ export async function createChessBoard(textureLoader) {
 
             square.position.set(size*i,0,size*j)
             square.rotation.x = -Math.PI / 2;
+
+            square.userData.x = i+1;
+            square.userData.y = j+1;
+            squares.push(square);
 
             grid.add(square);
         }
@@ -113,5 +117,5 @@ export async function createChessBoard(textureLoader) {
    
 
 
-    return chessBoard
+    return {chessBoard, squares}
 }
