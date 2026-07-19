@@ -1,15 +1,18 @@
 import * as THREE from 'three';
 
-export function movePiece(piece,x,y) {
-    const coords = realToBoardCoordinates(x,y)
-    x = coords[0]
-    y = -coords[1]
-    piece.mesh.position.set(x,1,y)
+export function realToBoard(x,y) {
+    const xBoard = (x+9)/2
+    const yBoard = -(y-9)/2
+    const coords = [xBoard,yBoard]
+    return coords
 }
 
-export function realToBoardCoordinates(x,y) {
-    x = 2*x-9
-    y = -2*y+9
-    const coordinate = [x,y]
-    return coordinate
+export function BoardToReal(x,y) {
+    const xReal = 2*x-9
+    const yReal = -2*y+9
+    const coords = [xReal,yReal]
+    return coords
 }
+
+
+

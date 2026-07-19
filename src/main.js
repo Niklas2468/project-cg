@@ -3,8 +3,10 @@ import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { createTable } from './Meshes/table.js';
 import { createChessBoard } from './Meshes/chessBoard.js';
 import { createPawn } from './Meshes/pieces.js';
-import { movePiece } from './ChessLogic/helperFunctions.js';
-import { setupPieces } from './ChessLogic/setupPieces.js';
+import { movePiece } from './ChessLogic/boardLogic.js';
+import { setupPieces } from './ChessUI/setupPieces.js';
+import { getValidMoves } from './ChessLogic/validateMove.js';
+import { highlightValidMoves, removeHighlights } from './ChessUI/highlight.js';
 
 main();
 
@@ -47,7 +49,7 @@ async function main() {
     scene.add(chessBoard);
 
 
-    const pieces = setupPieces(textureLoader);
+    const {pieces, board} = setupPieces(textureLoader);
 
     for (const piece of pieces) {
        scene.add(piece.mesh);
@@ -91,10 +93,14 @@ async function main() {
 
         const pieceIntersections = raycaster.intersectObjects(pieceMeshes, true);
         if (pieceIntersections.length > 0) {
+
             let mesh = pieceIntersections[0].object;
             mesh = mesh.parent;
+
             selectedPiece = mesh.userData.pieceData;
-            console.log(selectedPiece);
+            const validMoves = getValidMoves(board, selectedPiece)
+            highlightValidMoves(squares, validMoves);
+            
             return
         }
         const squareIntersections = raycaster.intersectObjects(squares);
@@ -103,8 +109,8 @@ async function main() {
 
             const square = squareIntersections[0].object;
 
-            movePiece(selectedPiece, square.userData.x, square.userData.y);
-
+            movePiece(board, selectedPiece, square.userData.x, square.userData.y, pieces);
+            removeHighlights(squares)
             selectedPiece = null;
         }
     }
