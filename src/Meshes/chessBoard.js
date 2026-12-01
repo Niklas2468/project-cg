@@ -27,16 +27,21 @@ export async function createChessBoard(textureLoader) {
             //decide square color
             const squareIsEven = (i+j)%2 == 0;
             const squareMaterial = new THREE.MeshStandardMaterial({ 
-                color: squareIsEven ? 0xffffff : 0x00000 
+                color: squareIsEven ? 0xffffff : 0x000000 
             });
 
             const square = new THREE.Mesh(squareGeometry, squareMaterial);
 
+            //position square
             square.position.set(size*i,0,size*j)
             square.rotation.x = -Math.PI / 2;
 
             square.userData.x = i+1;
-            square.userData.y = j+1;
+            square.userData.y = 8-j;
+
+            //this is used when squares are highlighted
+            square.userData.startingColor = squareIsEven ? 0xffffff : 0x000000;
+
             squares.push(square);
 
             grid.add(square);

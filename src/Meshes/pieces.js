@@ -1,5 +1,6 @@
 import * as THREE from 'three';  
 
+const segments = 64
 const base = [
     new THREE.Vector2(0.0, 0.0),
     new THREE.Vector2(0.56, 0.0),
@@ -33,10 +34,10 @@ export function createPawn(material){
         new THREE.Vector2(0.2, 1.68),
         new THREE.Vector2(0.15, 1.71),
         new THREE.Vector2(0.1, 1.73),
-        new THREE.Vector2(0.03, 1.74),
-        new THREE.Vector2(0, 1.74),
+        new THREE.Vector2(0.03, 1.745),
+        new THREE.Vector2(0, 1.745),
     ];  
-    const geometry = new THREE.LatheGeometry( points, 64 );
+    const geometry = new THREE.LatheGeometry( points, segments );
     const lathe = new THREE.Mesh( geometry, material );
     const piece = new THREE.Group();
     piece.add(lathe)
@@ -62,7 +63,7 @@ export function createRook(material){
         new THREE.Vector2(0.1, 1.53),
         new THREE.Vector2(0.0, 1.53),
     ]; 
-    const geometry = new THREE.LatheGeometry( points, 64 );
+    const geometry = new THREE.LatheGeometry( points, segments );
     const lathe = new THREE.Mesh( geometry, material );
     const piece = new THREE.Group();
     piece.add(lathe)
@@ -100,7 +101,7 @@ export function createBishop(material){
         new THREE.Vector2(0.06, 2.1),
         new THREE.Vector2(0.0, 2.12),
     ]; 
-    const geometry = new THREE.LatheGeometry( points, 64 );
+    const geometry = new THREE.LatheGeometry( points, segments );
     const lathe = new THREE.Mesh( geometry, material );
     const piece = new THREE.Group();
     piece.add(lathe)
@@ -140,7 +141,7 @@ export function createQueen(material){
         new THREE.Vector2(0.06, 2.4),
         new THREE.Vector2(0.0, 2.42),
     ]; 
-    const geometry = new THREE.LatheGeometry( points, 64 );
+    const geometry = new THREE.LatheGeometry( points, segments );
     const lathe = new THREE.Mesh( geometry, material );
     const piece = new THREE.Group();
     piece.add(lathe)
@@ -179,7 +180,7 @@ export function createKing(material){
         new THREE.Vector2(0.06, 2.6),
         new THREE.Vector2(0.0, 2.72),
     ]; 
-    const geometry = new THREE.LatheGeometry( points, 64 );
+    const geometry = new THREE.LatheGeometry( points, segments );
     const lathe = new THREE.Mesh( geometry, material );
     const piece = new THREE.Group();
     piece.add(lathe)
@@ -201,7 +202,7 @@ export function createKnight(material, rotation){
     //using extrude geomotry on a shape to make the body of the horse
     const shape = new THREE.Shape();
 
-    shape.moveTo(0.0,0.0,);
+    shape.moveTo(0.0, 0.0,);
     shape.lineTo(0.6, 0.0);
     shape.lineTo(0.7, 0.4);
     shape.lineTo(0.40, 0.8);
@@ -225,19 +226,19 @@ export function createKnight(material, rotation){
     const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: 0.38,
         bevelEnabled: true,
-        bevelSegments: 2,
-        steps: 1,
-        bevelSize: 0.02,
-        bevelThickness: 0.02
+        bevelSegments: 1,
+        bevelSize: 0.03,
+        bevelThickness: 0.03
     });
-    geometry.center();
+    geometry.translate(-0.3,-0.74,-0.2)
+
 
     //combine base of piece with body of the piece
     const horse = new THREE.Mesh(geometry, material);
     horse.position.set(0, 1.28, 0);
     horse.rotateY(rotation/4*Math.PI)
 
-    const basee = new THREE.Mesh(new THREE.LatheGeometry(points, 64), material);
+    const basee = new THREE.Mesh(new THREE.LatheGeometry(points, segments), material);
 
     const piece = new THREE.Group();
     piece.add(basee);
