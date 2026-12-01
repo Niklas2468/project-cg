@@ -48,15 +48,11 @@ async function main() {
     const {chessBoard, squares} = await createChessBoard(textureLoader);
     scene.add(chessBoard);
 
-
     const {pieces, board} = setupPieces(textureLoader);
 
     for (const piece of pieces) {
        scene.add(piece.mesh);
     }
-
-    
- 
 
     //LIGHTS
     const color = 0xffffff;
