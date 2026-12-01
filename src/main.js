@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { createTable } from './Meshes/table.js';
 import { createChessBoard } from './Meshes/chessBoard.js';
-import { createPawn } from './Meshes/pieces.js';
 import { movePiece } from './ChessLogic/helperFunctions.js';
 import { setupPieces } from './ChessLogic/setupPieces.js';
 
